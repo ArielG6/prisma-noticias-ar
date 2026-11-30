@@ -1,15 +1,53 @@
-# Variables de entorno y secretos
+# Variables de entorno y credenciales (NUNCA subir)
 .env
-*.env
+.env.*
+!.env.example
+prisma-ar-backend/.env
+prisma-ar-backend/.env.*
+!prisma-ar-backend/.env.example
 
-# Entornos virtuales y caché de Python
-venv/
+# Entorno virtual de Python
 .venv/
+venv/
+ENV/
+prisma-ar-backend/.venv/
+prisma-ar-backend/venv/
+
+# Bytecode y cachés de Python
 __pycache__/
 *.py[cod]
+*$py.class
 *.egg-info/
+.pytest_cache/
+.ruff_cache/
 
-# Archivos del sistema / editores
+# Caché local de HuggingFace / sentence-transformers (evita subir pesos enormes)
+.cache/
+huggingface/
+prisma-ar-backend/.cache/
+prisma-ar-backend/huggingface/
+
+# Logs y archivos temporales
+*.log
+*.tmp
+*.bak
+*.swp
+~$*
+
+# Archivos de sistema operativo
 .DS_Store
-.vscode/
+Thumbs.db
+desktop.ini
+
+# Editores / IDEs
 .idea/
+*.sublime-workspace
+# Nota: si querés mantener configuraciones del repo en .vscode, dejá comentado lo siguiente:
+# .vscode/*
+# !.vscode/settings.json
+# !.vscode/extensions.json
+
+# Datos generados:
+# Se deja comentado prisma-ar-backend/data/noticias.json para que el frontend estático lo consuma.
+# Si más adelante preferís no versionarlo, descomentá la siguiente línea:
+# prisma-ar-backend/data/noticias.json

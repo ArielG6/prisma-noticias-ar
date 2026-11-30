@@ -1,0 +1,720 @@
+{
+  "ultima_actualizacion": "2026-11-30T12:25:01.067098",
+  "total_eventos": 14,
+  "eventos": [
+    {
+      "id": 1,
+      "titulo": "Repercusiones en el arco político argentino tras las elecciones generales en España",
+      "resumen": "El Partido Popular obtuvo la victoria en las elecciones generales de España y Pedro Sánchez presentó su renuncia como secretario general del PSOE. En Argentina, dirigentes del oficialismo, el PRO y el peronismo manifestaron diversas posturas y felicitaciones frente a los resultados electorales.",
+      "analisis_ia": "Medios de centroderecha y conservadores como Clarín y La Nación enfatizaron la celebración de Javier Milei y el impacto positivo para los sectores liberales y de derecha frente al retroceso socialista. En contraste, La Izquierda Diario cuestionó el festejo del mandatario calificándolo de intento de apropiación externa en un contexto de caída de imagen, mientras Ámbito Financiero cubrió tanto las lecturas diplomáticas como los respaldos previos del peronismo a Sánchez.",
+      "categoria": "Política",
+      "total_fuentes": 13,
+      "distribucion": {
+        "izquierda": 31,
+        "centro": 23,
+        "derecha": 46
+      },
+      "blindspot": null,
+      "articulos": [
+        {
+          "medio_id": "clarin",
+          "medio_nombre": "Clarín",
+          "sesgo": "derecha",
+          "sesgo_detalle": "Centroderecha",
+          "titulo": "Elecciones en España, EN VIVO: cuándo asumirá el nuevo presidente del Gobierno y repercusiones del triunfo del PP",
+          "bajada": "Con una participación récord, el Partido Popular se impuso en los comicios y Alberto Núñez Feijóo será el próximo Presidente del Gobierno. Todas las noticias y los resultados de los comicios, minuto a minuto.",
+          "url": "https://www.clarin.com/politica/elecciones-espana-vivo-asumira-nuevo-presidente-gobierno-repercusiones-triunfo-pp_0_4vp8bcR9Ct.html",
+          "publicado": "Mon, 30 Nov 2026 12:18:43 +0000"
+        },
+        {
+          "medio_id": "clarin",
+          "medio_nombre": "Clarín",
+          "sesgo": "derecha",
+          "sesgo_detalle": "Centroderecha",
+          "titulo": "Elecciones en España: Milei felicitó a Nuñez Feijoo y su triunfo le da aire en medio del retroceso de sus aliados internacionales",
+          "bajada": "El libertario celebró el triunfo del Partido Popular y de Vox tras meses de intensos cruces verbales con Pedro Sánchez. Ante el nuevo escenario político buscará recomponer los lazos con España, el principal inversor europeo en la Argentina.",
+          "url": "https://www.clarin.com/politica/elecciones-espana-milei-felicito-nunez-feijoo-triunfo-da-aire-medio-retroceso-aliados-internacionales_0_kkgmxd7MOj.html",
+          "publicado": "Sun, 29 Nov 2026 23:06:43 +0000"
+        },
+        {
+          "medio_id": "clarin",
+          "medio_nombre": "Clarín",
+          "sesgo": "derecha",
+          "sesgo_detalle": "Centroderecha",
+          "titulo": "Milei celebró el triunfo de Núñez Feijóo: \"La Libertad avanza en España\"",
+          "bajada": "El mensaje celebró la victoria de Núñez Feijóo junto al Partido Popular y felicitó a Santiago Abascal por el resultado obtenido con Vox. Afirmó que ambos dirigentes podrán poner fin a casi una década de decadencia y frenar el modelo de Pedro Sánchez.",
+          "url": "https://www.clarin.com/politica/milei-celebro-triunfo-nunez-feijoo-libertad-avanza-espana_0_bbvOxQo55j.html",
+          "publicado": "Sun, 29 Nov 2026 22:41:33 +0000"
+        },
+        {
+          "medio_id": "lanacion",
+          "medio_nombre": "La Nación",
+          "sesgo": "derecha",
+          "sesgo_detalle": "Derecha / Conservador",
+          "titulo": "Javier Milei y sus medidas, EN VIVO: el Presidente celebró el triunfo del PP en las elecciones de España",
+          "bajada": "El minuto a minuto de las decisiones del jefe de Estado, las reacciones de la oposición y las declaraciones de los funcionarios",
+          "url": "https://www.lanacion.com.ar/politica/javier-milei-y-sus-medidas-en-vivo-el-presidente-dijo-que-la-argentina-tuvo-un-mes-de-julio-muy-malo-nid30112026/",
+          "publicado": "Mon, 30 Nov 2026 14:56:39 +0000"
+        },
+        {
+          "medio_id": "lanacion",
+          "medio_nombre": "La Nación",
+          "sesgo": "derecha",
+          "sesgo_detalle": "Derecha / Conservador",
+          "titulo": "De Milei a Macri y Bullrich: la reacción de los políticos argentinos a los resultados de las elecciones en España",
+          "bajada": "El Presidente, funcionarios y dirigentes enviaron mensajes, sobre todo, a los ganadores de los comicios, el PP y VOX",
+          "url": "https://www.lanacion.com.ar/politica/de-macri-a-bullrich-la-reaccion-de-los-politicos-argentinos-a-los-resultados-de-las-elecciones-en-nid29112026/",
+          "publicado": "Mon, 30 Nov 2026 12:47:08 +0000"
+        },
+        {
+          "medio_id": "lanacion",
+          "medio_nombre": "La Nación",
+          "sesgo": "derecha",
+          "sesgo_detalle": "Derecha / Conservador",
+          "titulo": "El Gobierno salió a festejar la performance de Vox, mientras que Pro celebró que encabezará el PP",
+          "bajada": "Milei subrayó el “gran resultado” obtenido por Santiago Abascal, su aliado en ese país; por su lado, Mauricio y Jorge Macri hicieron foco en la victoria de Núñez Feijóo; todos se alegraron por la derrota de Sánchez",
+          "url": "https://www.lanacion.com.ar/politica/el-gobierno-salio-a-festejar-la-performance-de-vox-mientras-que-pro-celebro-que-encabezara-el-pp-nid29112026/",
+          "publicado": "Mon, 30 Nov 2026 00:59:50 +0000"
+        },
+        {
+          "medio_id": "infobae",
+          "medio_nombre": "Infobae",
+          "sesgo": "centro",
+          "sesgo_detalle": "Centro-liberal / Pragmático",
+          "titulo": "Última hora de las elecciones generales España 2026, en directo | Las reacciones a la dimisión de Pedro Sánchez como secretario general del PSOE",
+          "bajada": "Contamos el día 1 después de Pedro Sánchez. PP y Vox gobernarán España con una incontestable mayoría absoluta",
+          "url": "https://www.infobae.com/espana/2026/11/30/elecciones-generales-espana-2026-en-directo-ultima-hora-resultados-mapas-graficos-y-reacciones-nacionales-e-internacionales-a-la-victoria-de-feijoo/",
+          "publicado": "Mon, 30 Nov 2026 15:10:04 +0000"
+        },
+        {
+          "medio_id": "perfil",
+          "medio_nombre": "Perfil",
+          "sesgo": "centro",
+          "sesgo_detalle": "Centro / Institucionalista",
+          "titulo": "Santiago Caputo anticipó que Milei ganará en primera vuelta: “Ni les cuento la desazón que van a vivir”",
+          "bajada": "El asesor presidencial vinculó el resultado español con el escenario político argentino y pronosticó una reelección de Milei en primera vuelta en 2027. Leer más",
+          "url": "https://www.perfil.com/politica/santiago-caputo-anticipo-que-milei-ganara-en-primera-vuelta-ni-les-cuento-la-desazon-que-van-a-vivir-ai7Ce7X5rsJA",
+          "publicado": "Mon, 30 Nov 2026 14:04:12 GMT"
+        },
+        {
+          "medio_id": "perfil",
+          "medio_nombre": "Perfil",
+          "sesgo": "centro",
+          "sesgo_detalle": "Centro / Institucionalista",
+          "titulo": "Anti versus anti",
+          "bajada": "Cristina Fernández y Javier Milei representan los extremos de la oferta electoral Leer más",
+          "url": "https://www.perfil.com/politica/anti-versus-anti-aqWB99y4Suxv",
+          "publicado": "Mon, 30 Nov 2026 08:30:00 GMT"
+        },
+        {
+          "medio_id": "ambito",
+          "medio_nombre": "Ámbito Financiero",
+          "sesgo": "izquierda",
+          "sesgo_detalle": "Peronismo / Mercado",
+          "titulo": "Pablo Quirno celebró el resultado electoral en España y anticipó un relanzamiento del vínculo bilateral",
+          "bajada": "El canciller destacó el avance del Partido Popular y Vox frente al socialismo de Pedro Sánchez y consideró que la relación con la Argentina tendrá una nueva etapa por la cercanía de Javier Milei con Alberto Núñez Feijóo y Santiago Abascal.",
+          "url": "https://www.ambito.com/politica/pablo-quirno-celebro-el-resultado-electoral-espana-y-anticipo-un-relanzamiento-del-vinculo-bilateral-n6350733",
+          "publicado": "Mon, 30 Nov 2026 10:40:00 -0300"
+        },
+        {
+          "medio_id": "ambito",
+          "medio_nombre": "Ámbito Financiero",
+          "sesgo": "izquierda",
+          "sesgo_detalle": "Peronismo / Mercado",
+          "titulo": "Milei celebró el triunfo del PP en España: \"Ganó la libertad, perdió el socialismo\"",
+          "bajada": "El Presidente felicitó a Alberto Núñez Feijóo y Santiago Abascal por los resultados electorales y se refirió al avance de la derecha. Además, lanzó críticas contra Pedro Sánchez.",
+          "url": "https://www.ambito.com/politica/milei-celebro-el-triunfo-del-pp-espana-gano-la-libertad-perdio-el-socialismo-n6350577",
+          "publicado": "Sun, 29 Nov 2026 20:35:00 -0300"
+        },
+        {
+          "medio_id": "ambito",
+          "medio_nombre": "Ámbito Financiero",
+          "sesgo": "izquierda",
+          "sesgo_detalle": "Peronismo / Mercado",
+          "titulo": "A horas de las elecciones en España, Sergio Massa devuelve gentilezas y envía apoyo a Pedro Sánchez",
+          "bajada": "El líder del Frente Renovador posteó en sus redes sociales un mensaje en favor del mandatario español. Un triunfo sería un golpe para el presidente argentino Javier Milei, enemigo declarado de Sánchez. En 2023, el mensaje había sido al revés.",
+          "url": "https://www.ambito.com/politica/a-horas-las-elecciones-espana-sergio-massa-devuelve-gentilezas-y-envia-apoyo-pedro-sanchez-n6350432",
+          "publicado": "Sat, 28 Nov 2026 21:26:00 -0300"
+        },
+        {
+          "medio_id": "laizquierdadiario",
+          "medio_nombre": "La Izquierda Diario",
+          "sesgo": "izquierda",
+          "sesgo_detalle": "Izquierda socialista",
+          "titulo": "Festeja lo ajeno: Milei se hunde en las encuestas, pero quiere apropiarse de la derrota de Pedro Sánchez",
+          "bajada": "Busca convertir el resultado español en un respaldo a su proyecto internacional. Pero su gobierno enfrenta un desgaste persistente, con una desaprobación que supera el 55% en el marco de un ajuste y una crisis que hunde la vida de millones. Pedro Sánchez / Estado español / Javier Milei",
+          "url": "https://www.laizquierdadiario.com/Festeja-lo-ajeno-Milei-se-hunde-en-las-encuestas-pero-quiere-apropiarse-de-la-derrota-de-Pedro",
+          "publicado": ""
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "titulo": "El Poder Ejecutivo convocó a sesiones extraordinarias en el Congreso",
+      "resumen": "El Gobierno nacional formalizó mediante decreto la convocatoria a sesiones extraordinarias para el mes de diciembre. El temario incluye el debate sobre el Presupuesto, la reforma electoral y el régimen de inversiones.",
+      "analisis_ia": "Clarín, La Nación y Perfil se concentraron en los aspectos formales del decreto, el calendario y los proyectos incluidos en la agenda legislativa. Por su parte, Ámbito Financiero puso el foco en las negociaciones políticas internas, las estrategias parlamentarias con aliados en el Senado y el tratamiento específico de las partidas presupuestarias.",
+      "categoria": "Política",
+      "total_fuentes": 6,
+      "distribucion": {
+        "izquierda": 50,
+        "centro": 17,
+        "derecha": 33
+      },
+      "blindspot": null,
+      "articulos": [
+        {
+          "medio_id": "clarin",
+          "medio_nombre": "Clarín",
+          "sesgo": "derecha",
+          "sesgo_detalle": "Centroderecha",
+          "titulo": "El Gobierno oficializó la convocatoria a extraordinarias en el Congreso y confirmó los proyectos que debatirá en diciembre",
+          "bajada": "La decisión quedó plasmada en el Decreto 1433/2026, publicado este lunes en el Boletín Oficial. El temario incluye el Presupuesto 2027, la reforma electoral, el denominado \"Súper RIGI\", biocombustibles, cabotaje y una iniciativa para fortalecer la relación estratégica con Estados Unidos.",
+          "url": "https://www.clarin.com/politica/gobierno-oficializo-convocatoria-extraordinarias-congreso-confirmo-proyectos-debatira-diciembre_0_O6eb86xzyK.html",
+          "publicado": "Mon, 30 Nov 2026 06:26:35 +0000"
+        },
+        {
+          "medio_id": "lanacion",
+          "medio_nombre": "La Nación",
+          "sesgo": "derecha",
+          "sesgo_detalle": "Derecha / Conservador",
+          "titulo": "El Gobierno convocó a sesiones extraordinarias para diciembre: el temario",
+          "bajada": "El período abarca desde el 1° al 31 del último mes del año y desde el Ejecutivo se plantean aprobar la mayor cantidad de proyectos posibles; la nómina incluye la ley de soberanía, el Presupuesto 2027 y el “Super RIGI”",
+          "url": "https://www.lanacion.com.ar/politica/el-gobierno-convoco-a-sesiones-extraordinarias-para-diciembre-el-temario-nid30112026/",
+          "publicado": "Mon, 30 Nov 2026 04:48:57 +0000"
+        },
+        {
+          "medio_id": "perfil",
+          "medio_nombre": "Perfil",
+          "sesgo": "centro",
+          "sesgo_detalle": "Centro / Institucionalista",
+          "titulo": "Milei convocó a sesiones extraordinarias en el Congreso: cuándo se realizarán y qué temas se discutirán",
+          "bajada": "El Gobierno dio a conocer la noticia a través del Decreto 1433/2026, publicado este lunes 30 de noviembre en el Boletín Oficial. Leer más",
+          "url": "https://www.perfil.com/politica/milei-convoco-a-sesiones-extraordinarias-en-el-congreso-cuando-se-realizaran-y-que-temas-se-discutiran-aTbnl3n6NOZ1",
+          "publicado": "Mon, 30 Nov 2026 06:11:32 GMT"
+        },
+        {
+          "medio_id": "ambito",
+          "medio_nombre": "Ámbito Financiero",
+          "sesgo": "izquierda",
+          "sesgo_detalle": "Peronismo / Mercado",
+          "titulo": "Por decreto, Javier Milei convocó a sesiones extraordinarias: Presupuesto 2027, la reforma electoral y el Súper RIGI, en el temario",
+          "bajada": "El decreto habilita al Congreso a sesionar entre el 1 y el 31 de diciembre. La agenda incluye diez proyectos de ley y los pliegos que requieren acuerdo del Senado.",
+          "url": "https://www.ambito.com/politica/por-decreto-javier-milei-convoco-sesiones-extraordinarias-presupuesto-2027-la-reforma-electoral-y-el-super-rigi-el-temario-n6350630",
+          "publicado": "Mon, 30 Nov 2026 07:02:00 -0300"
+        },
+        {
+          "medio_id": "ambito",
+          "medio_nombre": "Ámbito Financiero",
+          "sesgo": "izquierda",
+          "sesgo_detalle": "Peronismo / Mercado",
+          "titulo": "Presupuesto 2027: Javier Milei y Diego Santilli definen estrategia para el Senado",
+          "bajada": "El Presidente y el jefe de Gabinete volverán a reunirse este semana. Patricia Bullrich propuso un cronograma de sesiones para la Cámara alta.",
+          "url": "https://www.ambito.com/politica/presupuesto-2027-javier-milei-y-diego-santilli-definen-estrategia-el-senado-n6350508",
+          "publicado": "Mon, 30 Nov 2026 07:00:00 -0300"
+        },
+        {
+          "medio_id": "ambito",
+          "medio_nombre": "Ámbito Financiero",
+          "sesgo": "izquierda",
+          "sesgo_detalle": "Peronismo / Mercado",
+          "titulo": "Charlas de quincho: caricias en el Presupuesto 2027, el \"señor No\", un embajador xeneize y una función en calle Corrientes",
+          "bajada": "Las negociaciones por el Presupuesto 2027 y la reforma política dejaron ganadores, reproches y un particular catálogo de concesiones. En el Congreso, Bullrich cruzó a Mayans y ensayó pistas sobre su futuro político, mientras los gobernadores del Norte Grande mueven sus fichas rumbo a 2027. También h",
+          "url": "https://www.ambito.com/politica/charlas-quincho-caricias-el-presupuesto-2027-el-senor-no-un-embajador-xeneize-y-una-funcion-calle-corrientes-n6350470",
+          "publicado": "Mon, 30 Nov 2026 00:00:00 -0300"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "titulo": "ANSES confirmó el cronograma de pagos, aguinaldo y bonos de diciembre",
+      "resumen": "La Administración Nacional de la Seguridad Social oficializó el calendario de pagos de diciembre que incluye jubilaciones, pensiones, asignaciones y el medio aguinaldo. Además, el Gobierno ratificó el otorgamiento de un bono extraordinario de hasta $70.000 para los haberes mínimos.",
+      "analisis_ia": "La cobertura general de Clarín y Perfil adoptó un enfoque de servicio e información utilitaria, detallando fechas de cobro, montos y requisitos de acceso. No se observan discrepancias ideológicas marcadas en el tratamiento, priorizándose la orientación práctica para los beneficiarios.",
+      "categoria": "Sociedad",
+      "total_fuentes": 5,
+      "distribucion": {
+        "izquierda": 0,
+        "centro": 80,
+        "derecha": 20
+      },
+      "blindspot": null,
+      "articulos": [
+        {
+          "medio_id": "clarin",
+          "medio_nombre": "Clarín",
+          "sesgo": "derecha",
+          "sesgo_detalle": "Centroderecha",
+          "titulo": "Jubilados y pensionados: el Gobierno confirmó el pago del bono de hasta $70.000 para diciembre",
+          "bajada": "Lo hizo a través del Decreto 1432/2026, publicado en el Boletín Oficial de este lunes. A quiénes alcanza el refuerzo que se implementó en enero de 2024 y que, de momento, no tuvo ninguna variación.",
+          "url": "https://www.clarin.com/economia/jubilados-pensionados-gobierno-confirmo-pago-bono-70000-diciembre_0_ay8INcoZDs.html",
+          "publicado": "Mon, 30 Nov 2026 04:09:41 +0000"
+        },
+        {
+          "medio_id": "perfil",
+          "medio_nombre": "Perfil",
+          "sesgo": "centro",
+          "sesgo_detalle": "Centro / Institucionalista",
+          "titulo": "Tarjeta Alimentar en diciembre de 2026: quiénes cobrarán el refuerzo extraordinario y cuáles son los montos",
+          "bajada": "El complemento extraordinario se sumará a los montos habituales que perciben los titulares de la prestación. La medida será por única vez y no implica un aumento permanente de los valores del programa. Leer más",
+          "url": "https://www.perfil.com/economia/pago-extra-de-la-tarjeta-alimentar-en-diciembre-quienes-lo-cobran-y-de-cuanto-sera-a40-aOQkX2e2hcO9",
+          "publicado": "Mon, 30 Nov 2026 11:59:04 GMT"
+        },
+        {
+          "medio_id": "perfil",
+          "medio_nombre": "Perfil",
+          "sesgo": "centro",
+          "sesgo_detalle": "Centro / Institucionalista",
+          "titulo": "ANSES confirmó el calendario de pagos de diciembre con el aguinaldo: cuándo cobran jubilados, pensionados y beneficiarios de la AUH",
+          "bajada": "El organismo previsional difundió las fechas de cobro del último mes de 2026. Los pagos que incluyen el aguinaldo comenzarán el miércoles 9 de diciembre y se extenderán hasta el 30. El cronograma completo, según la terminación del DNI. Leer más",
+          "url": "https://www.perfil.com/economia/anses-confirmo-el-calendario-de-pagos-de-diciembre-con-el-aguinaldo-cuando-cobran-jubilados-pensionados-y-beneficiarios-de-la-auh-aFyqe6Y795F1",
+          "publicado": "Mon, 30 Nov 2026 11:53:24 GMT"
+        },
+        {
+          "medio_id": "perfil",
+          "medio_nombre": "Perfil",
+          "sesgo": "centro",
+          "sesgo_detalle": "Centro / Institucionalista",
+          "titulo": "Bono de ANSES en diciembre de 2026: quiénes pueden cobrarlo y qué requisitos deben cumplir para recibir los $70.000",
+          "bajada": "El Gobierno oficializó el pago del refuerzo previsional mediante el Decreto 1432/2026, publicado este lunes en el Boletín Oficial. El monto permanece congelado desde marzo de 2024 y acumulará 34 meses consecutivos sin aumentos. Leer más",
+          "url": "https://www.perfil.com/economia/anses-en-diciembre-de-2026-quienes-pueden-cobrar-el-bono-y-que-requisitos-deben-cumplir-a40-aAI4d2S8bGpA",
+          "publicado": "Mon, 30 Nov 2026 11:37:42 GMT"
+        },
+        {
+          "medio_id": "perfil",
+          "medio_nombre": "Perfil",
+          "sesgo": "centro",
+          "sesgo_detalle": "Centro / Institucionalista",
+          "titulo": "ANSES: quiénes cobran este lunes 30 de noviembre según la terminación del DNI",
+          "bajada": "El organismo concluye el cronograma de pagos de los haberes previsionales superiores a la mínima y continúa con la Prestación por Desempleo. Además, otras tres asignaciones mantienen sus períodos de cobro vigentes hasta el 10 de diciembre. Leer más",
+          "url": "https://www.perfil.com/economia/anses-quienes-cobran-hoy-lunes-30-de-noviembre-a40-aPq416M4EpkT",
+          "publicado": "Mon, 30 Nov 2026 10:00:00 GMT"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "titulo": "Actividades oficiales del presidente Javier Milei relativas a inversiones energéticas y soberanía",
+      "resumen": "El presidente Javier Milei participó de un acto oficial vinculado a compromisos de inversión para el desarrollo de Argentina LNG. De manera simultánea, se reportaron gestiones del Ejecutivo referidas al posicionamiento sobre la cuestión Malvinas.",
+      "analisis_ia": "Clarín y La Nación destacaron el discurso presidencial en torno a la atracción de inversiones privadas y la generación de empleo de calidad. Perfil, en cambio, orientó su cobertura hacia las estrategias políticas de la Casa Rosada para retomar la agenda de Malvinas de cara al período legislativo.",
+      "categoria": "Política",
+      "total_fuentes": 3,
+      "distribucion": {
+        "izquierda": 0,
+        "centro": 33,
+        "derecha": 67
+      },
+      "blindspot": "derecha",
+      "articulos": [
+        {
+          "medio_id": "clarin",
+          "medio_nombre": "Clarín",
+          "sesgo": "derecha",
+          "sesgo_detalle": "Centroderecha",
+          "titulo": "Javier Milei y sus medidas, EN VIVO: el Presidente participa del acto de firma de inversión el proyecto Argentina LNG",
+          "bajada": "Es una iniciativa para el desarrollo de gas licuado y líquidos del gas, que prevé una inversión total de US$ 50.750 millones. El mandatario celebró la derrota de Pedro Sánchez. Por la noche presenta su nuevo libro, \"La moral como política de Estado\".",
+          "url": "https://www.clarin.com/politica/javier-milei-medidas-vivo-gano-libertad-perdio-socialismo-mensaje-presidente-triunfo-pp-espana_0_5KA0Eyd8Rw.html",
+          "publicado": "Mon, 30 Nov 2026 11:13:37 +0000"
+        },
+        {
+          "medio_id": "lanacion",
+          "medio_nombre": "La Nación",
+          "sesgo": "derecha",
+          "sesgo_detalle": "Derecha / Conservador",
+          "titulo": "Javier Milei habló sobre el acuerdo Argentina LNG: “Generará empleos de calidad”",
+          "bajada": "El Presidente destacó que la inversión extranjera se dio gracias a su política de apertura económica y estabilidad financiera; elogió a Caputo y dijo que es “el mejor ministro de Economía de la historia”",
+          "url": "https://www.lanacion.com.ar/economia/milei-celebro-el-historico-acuerdo-argentina-lng-entre-ypf-y-dos-empresas-extranjeras-y-anuncio-que-nid30112026/",
+          "publicado": "Mon, 30 Nov 2026 14:12:18 +0000"
+        },
+        {
+          "medio_id": "perfil",
+          "medio_nombre": "Perfil",
+          "sesgo": "centro",
+          "sesgo_detalle": "Centro / Institucionalista",
+          "titulo": "Milei busca recuperar la iniciativa sobre Malvinas antes del inicio de extraordinarias",
+          "bajada": "El Gobierno puso a la ley de Defensa de la Soberanía al tope del temario del Congreso para el receso de diciembre. Hoy participará de la confirmación de una inversión de 50.750 millones de dólares de Argentina LNG y luego presenta su libro; el viernes viaja a Montevideo para la cumbre del Mercosur. ",
+          "url": "https://www.perfil.com/politica/milei-busca-recuperar-la-iniciativa-sobre-malvinas-antes-del-inicio-de-extraordinarias-aqEFD1I8ojCs",
+          "publicado": "Mon, 30 Nov 2026 08:30:00 GMT"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "titulo": "Proyecciones y datos sobre el comercio exterior agropecuario y el crecimiento económico",
+      "resumen": "Reportes sectoriales registraron un marcado incremento en los compromisos de exportación de trigo argentino con destino a mercados como Brasil. Paralelamente, informes económicos internacionales evaluaron las perspectivas de ingreso de divisas del agro y las estimaciones de crecimiento del FMI para el país.",
+      "analisis_ia": "Infobae y Ámbito Financiero resaltaron el repunte productivo del trigo y el eventual récord de liquidación de divisas del campo para los próximos años. Sin embargo, Ámbito también contrastó estos indicadores con proyecciones del FMI que sitúan a la economía argentina rezagada respecto a otros países emergentes.",
+      "categoria": "Economía",
+      "total_fuentes": 3,
+      "distribucion": {
+        "izquierda": 67,
+        "centro": 33,
+        "derecha": 0
+      },
+      "blindspot": "izquierda",
+      "articulos": [
+        {
+          "medio_id": "infobae",
+          "medio_nombre": "Infobae",
+          "sesgo": "centro",
+          "sesgo_detalle": "Centro-liberal / Pragmático",
+          "titulo": "El trigo argentino casi cuadruplicó sus compromisos de exportación y Brasil podría darle un nuevo impulso",
+          "bajada": "Las declaraciones juradas de ventas al exterior alcanzaron los 3,8 millones de toneladas en noviembre. La caída productiva del principal socio comercial abre una oportunidad para el cereal, en momentos en que avanza la cosecha local",
+          "url": "https://www.infobae.com/economia/2026/11/30/el-trigo-argentino-casi-cuadruplico-sus-compromisos-de-exportacion-y-brasil-podria-darle-un-nuevo-impulso/",
+          "publicado": "Mon, 30 Nov 2026 15:14:50 +0000"
+        },
+        {
+          "medio_id": "ambito",
+          "medio_nombre": "Ámbito Financiero",
+          "sesgo": "izquierda",
+          "sesgo_detalle": "Peronismo / Mercado",
+          "titulo": "Dólares del campo: el agro podría aportar casi u$s40.000 millones en 2027, el segundo mayor registro de la historia",
+          "bajada": "La Bolsa de Comercio de Rosario proyectó que la liquidación de divisas del complejo agroexportador crecerá más del 6% respecto de 2026. El mayor ingreso de dólares se concentraría durante el segundo trimestre, en un año marcado por las elecciones presidenciales.",
+          "url": "https://www.ambito.com/economia/dolares-del-campo-el-agro-podria-aportar-casi-us40000-millones-2027-el-segundo-mayor-registro-la-historia-n6350489",
+          "publicado": "Sun, 29 Nov 2026 11:10:00 -0300"
+        },
+        {
+          "medio_id": "ambito",
+          "medio_nombre": "Ámbito Financiero",
+          "sesgo": "izquierda",
+          "sesgo_detalle": "Peronismo / Mercado",
+          "titulo": "Argentina quedó fuera de las 100 economías con mayor crecimiento proyectado para 2026, según datos del FMI",
+          "bajada": "El país se ubicó en el puesto 127 entre 191 economías, con una expansión prevista por el organismo del 2,1%, por debajo del promedio mundial. Sin embargo, las estimaciones privadas anticipan un desempeño aún más débil.",
+          "url": "https://www.ambito.com/economia/argentina-quedo-fuera-las-100-s-mayor-crecimiento-proyectado-2026-segun-datos-del-fmi-n6350474",
+          "publicado": "Sun, 29 Nov 2026 09:56:35 -0300"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "titulo": "Anuncian incrementos en tarifas de servicios públicos y transporte para diciembre",
+      "resumen": "A partir de diciembre rigen nuevos cuadros tarifarios en los servicios de colectivos, subtes, luz, gas, medicina prepaga y alquileres. Los ajustes forman parte de las actualizaciones programadas de precios regulados en el Área Metropolitana.",
+      "analisis_ia": "Perfil y Ámbito Financiero coincidieron en señalar la acumulación simultánea de subas y su impacto directo en el poder adquisitivo de los usuarios. Ambos medios remarcaron el encarecimiento sostenido del costo de vida urbano, haciendo hincapié en el precio de los pasajes de transporte.",
+      "categoria": "Economía",
+      "total_fuentes": 3,
+      "distribucion": {
+        "izquierda": 67,
+        "centro": 33,
+        "derecha": 0
+      },
+      "blindspot": "izquierda",
+      "articulos": [
+        {
+          "medio_id": "perfil",
+          "medio_nombre": "Perfil",
+          "sesgo": "centro",
+          "sesgo_detalle": "Centro / Institucionalista",
+          "titulo": "Aumentos de diciembre 2026: cuánto subirán los colectivos, el subte, la luz, el gas y las prepagas",
+          "bajada": "El último mes del año llegará con nuevos incrementos en los gastos fijos de los hogares. Las tarifas del transporte público tendrán ajustes por encima de la inflación de octubre, mientras que también aumentarán las cuotas de los colegios privados y los servicios de salud. Leer más",
+          "url": "https://www.perfil.com/economia/aumentos-de-diciembre-2026-cuanto-subiran-los-colectivos-el-subte-la-luz-el-gas-y-las-prepagas-abbGx9I4MGfj",
+          "publicado": "Mon, 30 Nov 2026 14:36:35 GMT"
+        },
+        {
+          "medio_id": "ambito",
+          "medio_nombre": "Ámbito Financiero",
+          "sesgo": "izquierda",
+          "sesgo_detalle": "Peronismo / Mercado",
+          "titulo": "Diciembre llega con aumentos en colectivos, alquileres, prepagas y servicios: cuánto impacta en el bolsillo",
+          "bajada": "El Estado y las empresas ya definieron los incrementos de tarifas y servicios clave para el último mes del año. Los nuevos montos entrarán en vigencia el próximo martes.",
+          "url": "https://www.ambito.com/economia/diciembre-llega-aumentos-colectivos-alquileres-prepagas-y-servicios-cuanto-impacta-el-bolsillo-n6349264",
+          "publicado": "Mon, 30 Nov 2026 08:04:00 -0300"
+        },
+        {
+          "medio_id": "ambito",
+          "medio_nombre": "Ámbito Financiero",
+          "sesgo": "izquierda",
+          "sesgo_detalle": "Peronismo / Mercado",
+          "titulo": "Viajar será más caro desde diciembre: el subte rozará los $2.000 y vuelven a subir los colectivos",
+          "bajada": "El Gobierno porteño aplicará una suba del 4,2% en las tarifas del transporte público, mientras que los peajes se actualizarán en función de la inflación. También habrá incrementos en los colectivos bonaerenses, aunque las líneas de jurisdicción nacional mantendrán sus valores.",
+          "url": "https://www.ambito.com/economia/viajar-sera-mas-caro-diciembre-el-subte-rozara-los-2000-y-vuelven-subir-los-colectivos-n6350473",
+          "publicado": "Sun, 29 Nov 2026 09:44:59 -0300"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "titulo": "El Congreso analiza propuestas sobre la modificación o suspensión de las PASO",
+      "resumen": "El oficialismo impulsa en la Cámara de Diputados un proyecto para suspender las elecciones primarias abiertas, simultáneas y obligatorias. En paralelo, distintos sectores de la oposición evalúan mecanismos partidarios internos ante un eventual cambio de reglas.",
+      "analisis_ia": "La Nación centró su análisis en el conteo de votos del oficialismo y los acuerdos necesarios para alcanzar una mayoría en Diputados. Clarín abordó el escenario interno del peronismo y el dilema organizativo de evitar disputas de liderazgo si se elimina la herramienta electoral.",
+      "categoria": "Política",
+      "total_fuentes": 2,
+      "distribucion": {
+        "izquierda": 0,
+        "centro": 0,
+        "derecha": 100
+      },
+      "blindspot": "derecha",
+      "articulos": [
+        {
+          "medio_id": "clarin",
+          "medio_nombre": "Clarín",
+          "sesgo": "derecha",
+          "sesgo_detalle": "Centroderecha",
+          "titulo": "Suspensión de las PASO: el peronismo empieza a discutir el formato de una interna para evitar el \"dedo\" y el riesgo de ruptura",
+          "bajada": "Por el escenario favorable al oficialismo en Diputados, en el PJ analizan el mejor modo de definir la candidatura. El partido se prepara para modificar su carta orgánica, pero antes busca acordar un mecanismo.",
+          "url": "https://www.clarin.com/politica/suspension-paso-peronismo-empieza-discutir-formato-interna-evitar-dedo-riesgo-ruptura_0_9JQypNgnec.html",
+          "publicado": "Mon, 30 Nov 2026 10:01:07 +0000"
+        },
+        {
+          "medio_id": "lanacion",
+          "medio_nombre": "La Nación",
+          "sesgo": "derecha",
+          "sesgo_detalle": "Derecha / Conservador",
+          "titulo": "El Gobierno confía en suspender las PASO, con una mayoría ajustada y negociaciones abiertas en Diputados",
+          "bajada": "Los libertarios evalúan convocar esta semana a la Comisión de Asuntos Constitucionales para dictaminar la reforma electoral; proyectan reunir 130 votos, mientras Passalacqua y Sáenz todavía conservan margen de negociación",
+          "url": "https://www.lanacion.com.ar/politica/el-gobierno-confia-en-suspender-las-paso-con-una-mayoria-ajustada-y-negociaciones-abiertas-en-nid30112026/",
+          "publicado": "Mon, 30 Nov 2026 12:07:05 +0000"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "titulo": "Coberturas sobre causas judiciales en Santiago del Estero y la provincia de Buenos Aires",
+      "resumen": "En Santiago del Estero se reportaron denuncias por privación de la libertad contra personas enfrentadas a la dirigencia de la AFA, mientras en territorio bonaerense se desarrollan alegatos por el homicidio del docente Cristian Pereyra. Ambas causas avanzan en sus respectivas instancias judiciales provinciales.",
+      "analisis_ia": "Clarín focalizó su crónica en la presunta persecución política y judicial contra opositores en Santiago del Estero vinculados al poder futbolístico y provincial. Por su parte, La Izquierda Diario encuadró el juicio bonaerense desde la denuncia contra la violencia policial y el reclamo de justicia sindical.",
+      "categoria": "Justicia",
+      "total_fuentes": 2,
+      "distribucion": {
+        "izquierda": 50,
+        "centro": 0,
+        "derecha": 50
+      },
+      "blindspot": null,
+      "articulos": [
+        {
+          "medio_id": "clarin",
+          "medio_nombre": "Clarín",
+          "sesgo": "derecha",
+          "sesgo_detalle": "Centroderecha",
+          "titulo": "Persecución y cárcel en Santiago del Estero contra denunciantes de Toviggino",
+          "bajada": "Tres empresarios que acusaron al tesorero de la AFA en expedientes en la provincia fueron intimidados con la herramienta del polémico \"bozal legal\" que impuso un juez afín a la AFA. A dos de ellos los fueron a buscar a Córdoba, uno fue detenido y le sacaron fotos en la cárcel. Y al otro lo rodearon ",
+          "url": "https://www.clarin.com/politica/persecucion-carcel-santiago-estero-denunciantes-toviggino_0_ODI5iuOdWk.html",
+          "publicado": "Sun, 29 Nov 2026 22:26:25 +0000"
+        },
+        {
+          "medio_id": "laizquierdadiario",
+          "medio_nombre": "La Izquierda Diario",
+          "sesgo": "izquierda",
+          "sesgo_detalle": "Izquierda socialista",
+          "titulo": "Crimen del docente Cristian Pereyra: alegatos en el juicio al policía bonaerense Vizgarra",
+          "bajada": "Este lunes Fiscalía, querellas y defensa exponen sus fundamentos y requerimientos ante el Tribunal Oral 1 de San Justo. El policía Matías Vizgarra está acusado de robar el auto y asesinar de cinco tiros al profesor mientras éste hacía un viaje para Didi. La familia convocó a que los acompañen en la ",
+          "url": "https://www.laizquierdadiario.com/Crimen-del-docente-Cristian-Pereyra-alegatos-en-el-juicio-al-policia-bonaerense-Vizgarra",
+          "publicado": ""
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "titulo": "Firma del acuerdo de inversión para el proyecto Argentina LNG",
+      "resumen": "La petrolera YPF suscribió un acuerdo de inversión con compañías internacionales para la puesta en marcha del proyecto Argentina LNG. La iniciativa contempla un desembolso plurianual destinado a la exportación de gas natural licuado.",
+      "analisis_ia": "Tanto La Nación como Perfil presentaron la firma como un acontecimiento económico de gran magnitud para el sector energético. Los reportes enfatizaron la escala del capital privado comprometido y el impacto a largo plazo en la infraestructura exportadora del país.",
+      "categoria": "Economía",
+      "total_fuentes": 2,
+      "distribucion": {
+        "izquierda": 0,
+        "centro": 50,
+        "derecha": 50
+      },
+      "blindspot": null,
+      "articulos": [
+        {
+          "medio_id": "lanacion",
+          "medio_nombre": "La Nación",
+          "sesgo": "derecha",
+          "sesgo_detalle": "Derecha / Conservador",
+          "titulo": "Se firmó el histórico acuerdo de inversión privada Argentina LNG entre YPF y dos empresas extranjeras",
+          "bajada": "Con la presencia del presidente Javier Milei, las autoridades oficializaron el proyecto para exportar gas de Vaca Muerta desde Río Negro",
+          "url": "https://www.lanacion.com.ar/economia/se-firma-el-historico-acuerdo-de-inversion-privada-argentina-lng-entre-ypf-y-dos-empresas-nid30112026/",
+          "publicado": "Mon, 30 Nov 2026 15:06:37 +0000"
+        },
+        {
+          "medio_id": "perfil",
+          "medio_nombre": "Perfil",
+          "sesgo": "centro",
+          "sesgo_detalle": "Centro / Institucionalista",
+          "titulo": "Argentina LNG: claves para entender el megaproyecto de US$ 50.750 millones que YPF y sus socios firman hoy",
+          "bajada": "El megaproyecto de US$ 50.750 millones contempla la perforación de más de 1.400 pozos en Vaca Muerta, la construcción de dos ductos de 524 kilómetros cada uno y la instalación de dos buques de licuefacción en Río Negro Leer más",
+          "url": "https://www.perfil.com/economia/argentina-lng-claves-para-entender-el-megaproyecto-de-gas-de-us-50.750-millones-que-se-firma-hoy-aoHEU8I0FUk6",
+          "publicado": "Mon, 30 Nov 2026 11:20:30 GMT"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "titulo": "Informes sobre el sector de servicios de entrega y la actividad automotriz",
+      "resumen": "Se dieron a conocer desarrollos tecnológicos de empresas emergentes argentinas enfocadas en optimizar los costos de entrega gastronómica. A su vez, directivos de Stellantis confirmaron la continuidad de los planes de producción en la planta de El Palomar.",
+      "analisis_ia": "La Nación destacó la innovación empresarial y la búsqueda de rentabilidad en el rubro del comercio digital. Perfil priorizó la perspectiva industrial, destacando la estabilidad operativa y los compromisos de manufactura automotriz previstos para los próximos ciclos.",
+      "categoria": "Economía",
+      "total_fuentes": 2,
+      "distribucion": {
+        "izquierda": 0,
+        "centro": 50,
+        "derecha": 50
+      },
+      "blindspot": null,
+      "articulos": [
+        {
+          "medio_id": "lanacion",
+          "medio_nombre": "La Nación",
+          "sesgo": "derecha",
+          "sesgo_detalle": "Derecha / Conservador",
+          "titulo": "La startup argentina que busca hacer rentable el delivery para los restaurantes",
+          "bajada": "Pimentón trabaja con más de 400 marcas en 15 países y promete mejorar la rentabilidad de los locales gastronómicos mediante estrategias de precios, promociones y gestión del canal digital",
+          "url": "https://www.lanacion.com.ar/economia/negocios/la-startup-argentina-que-busca-hacer-rentable-el-delivery-para-los-restaurantes-nid30112026/",
+          "publicado": "Mon, 30 Nov 2026 15:01:23 +0000"
+        },
+        {
+          "medio_id": "perfil",
+          "medio_nombre": "Perfil",
+          "sesgo": "centro",
+          "sesgo_detalle": "Centro / Institucionalista",
+          "titulo": "Martín Zuppi de Stellantis Argentina sobre El Palomar: “La fábrica sigue trabajando, tenemos un programa normal y razonable para 2027”",
+          "bajada": "Zuppi explicó los motivos detrás de las suspensiones y el adelantamiento de vacaciones en la planta, aunque reconoció una menor demanda de Brasil. La expectativa por una nueva línea de créditos del Banco Nación, el avance de las marcas chinas y los desafíos de la competitividad. Leer más",
+          "url": "https://www.perfil.com/economia/martin-zuppi-presidente-de-stellantis-argentina-la-fabrica-sigue-trabajando-tenemos-un-programa-normal-y-razonable-para-2027-aObI10a2wxEX",
+          "publicado": "Mon, 30 Nov 2026 10:03:29 GMT"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "titulo": "Relevamientos sobre patrones de consumo y costos para las fiestas de fin de año",
+      "resumen": "Estudios de mercado e informes de precios detallaron los costos de los artículos decorativos tradicionales y productos para las festividades navideñas. Las estimaciones muestran aumentos interanuales en los productos de la canasta festiva.",
+      "analisis_ia": "La Nación abordó el fenómeno desde la conducta social, señalando que las familias ajustan gastos pero mantienen la celebración. Ámbito Financiero adoptó un ángulo netamente económico, detallando las variaciones de precios y el presupuesto necesario para armar el arbolito.",
+      "categoria": "Sociedad",
+      "total_fuentes": 2,
+      "distribucion": {
+        "izquierda": 50,
+        "centro": 0,
+        "derecha": 50
+      },
+      "blindspot": null,
+      "articulos": [
+        {
+          "medio_id": "lanacion",
+          "medio_nombre": "La Nación",
+          "sesgo": "derecha",
+          "sesgo_detalle": "Derecha / Conservador",
+          "titulo": "Los argentinos ajustan gastos, pero no resignan las fiestas",
+          "bajada": "Pese a un consumidor más cauteloso y atento al bolsillo, las fiestas no se negocian; la cena de Navidad y los regalos concentran buena parte del presupuesto de fin de año",
+          "url": "https://www.lanacion.com.ar/economia/negocios/los-argentinos-ajustan-gastos-pero-no-resignan-las-fiestas-nid30112026/",
+          "publicado": "Mon, 30 Nov 2026 14:44:55 +0000"
+        },
+        {
+          "medio_id": "ambito",
+          "medio_nombre": "Ámbito Financiero",
+          "sesgo": "izquierda",
+          "sesgo_detalle": "Peronismo / Mercado",
+          "titulo": "Navidad 2026: cuánto cuesta armar el arbolito y decorar la casa en Argentina",
+          "bajada": "Los valores de los productos tradicionales muestran fuertes diferencias según el tipo de artículo, mientras las familias buscan alternativas para cuidar el bolsillo durante las fiestas.",
+          "url": "https://www.ambito.com/economia/navidad-2026-cuanto-cuesta-armar-el-arbolito-y-decorar-la-casa-argentina-n6350671",
+          "publicado": "Mon, 30 Nov 2026 09:00:00 -0300"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "titulo": "Encuentros y negociaciones políticas entre referentes de La Libertad Avanza y el PRO",
+      "resumen": "Dirigentes de La Libertad Avanza y del PRO tienen previsto coincidir en eventos públicos en el marco de conversaciones políticas y acuerdos parlamentarios. Las reuniones involucran a Karina Milei, Mauricio Macri, Patricia Bullrich y Diego Santilli.",
+      "analisis_ia": "Perfil interpretó los acercamientos como una construcción estratégica del oficialismo para blindar votaciones clave en el Congreso. Ámbito Financiero subrayó la escenificación pública de la alianza entre los liderazgos de ambos espacios y el reacomodamiento del mapa político opositor dialoguista.",
+      "categoria": "Política",
+      "total_fuentes": 2,
+      "distribucion": {
+        "izquierda": 50,
+        "centro": 50,
+        "derecha": 0
+      },
+      "blindspot": null,
+      "articulos": [
+        {
+          "medio_id": "perfil",
+          "medio_nombre": "Perfil",
+          "sesgo": "centro",
+          "sesgo_detalle": "Centro / Institucionalista",
+          "titulo": "Karina Milei teje la alianza con Macri: se mostrará en el estreno de su documental mientras busca los votos en el Congreso",
+          "bajada": "La secretaria General irá este martes a La Rural a la presentación del film sobre la gestión de Cambiemos. También estarán Bullrich y Santilli. Antes encabezará una reunión de la mesa política en la Casa Rosada. Leer más",
+          "url": "https://www.perfil.com/politica/karina-milei-teje-la-alianza-con-macri-se-mostrara-en-el-estreno-de-su-documental-mientras-busca-los-votos-en-el-congreso-amlFI8I6hHCc",
+          "publicado": "Mon, 30 Nov 2026 13:52:24 GMT"
+        },
+        {
+          "medio_id": "ambito",
+          "medio_nombre": "Ámbito Financiero",
+          "sesgo": "izquierda",
+          "sesgo_detalle": "Peronismo / Mercado",
+          "titulo": "Mauricio Macri vuelve a acercarse a los Milei y prepara foto junto a Karina, Patricia Bullrich y Diego Santilli",
+          "bajada": "El expresidente presentará este martes un documental sobre su gestión en La Rural. La convocatoria reunirá a dirigentes del PRO y funcionarios del Gobierno, entre ellos la secretaria general de la Presidencia.",
+          "url": "https://www.ambito.com/politica/mauricio-macri-vuelve-acercarse-los-milei-y-prepara-foto-junto-karina-patricia-bullrich-y-diego-santilli-n6350676",
+          "publicado": "Mon, 30 Nov 2026 09:30:00 -0300"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "titulo": "Discusión sobre el impacto macroeconómico y el ingreso de divisas por exportaciones energéticas",
+      "resumen": "El Poder Ejecutivo proyectó ingresos por exportaciones gasíferas de aproximadamente 9.000 millones de dólares anuales hacia la próxima década. Paralelamente, se difundieron análisis sobre el flujo y destino de las reservas de moneda extranjera en el esquema económico actual.",
+      "analisis_ia": "Perfil reprodujo el tono optimista del presidente al calificar el acuerdo como un hecho histórico de ingreso genuino de dólares. En contraste, La Izquierda Diario planteó un análisis crítico sobre la fuga y administración de divisas bajo el actual programa financiero.",
+      "categoria": "Economía",
+      "total_fuentes": 2,
+      "distribucion": {
+        "izquierda": 50,
+        "centro": 50,
+        "derecha": 0
+      },
+      "blindspot": null,
+      "articulos": [
+        {
+          "medio_id": "perfil",
+          "medio_nombre": "Perfil",
+          "sesgo": "centro",
+          "sesgo_detalle": "Centro / Institucionalista",
+          "titulo": "Milei: \"Hoy es un día histórico, Argentina generará exportaciones por unos US$ 9.000 millones cada año a partir de 2033\"",
+          "bajada": "El megaproyecto, impulsado por YPF junto a la italiana Eni y la emiratí XRG, prevé inversiones por US$ 50.750 millones hasta 2050 y exportaciones por unos US$ 9.000 millones anuales desde 2033. Leer más",
+          "url": "https://www.perfil.com/economia/milei-hoy-es-un-dia-historico-argentina-generara-exportaciones-por-unos-us-9.000-millones-cada-ano-a-partir-de-2033-akxrA3t52abr",
+          "publicado": "Mon, 30 Nov 2026 12:57:44 GMT"
+        },
+        {
+          "medio_id": "laizquierdadiario",
+          "medio_nombre": "La Izquierda Diario",
+          "sesgo": "izquierda",
+          "sesgo_detalle": "Izquierda socialista",
+          "titulo": "Economía en 10 minutos: ¿Adonde van los dólares en la Argentina de Milei?",
+          "bajada": "La paradoja de las exportaciones récord y un Banco Central que no logra acumular divisas. En el segundo capítulo de Economía en 10 minutos abordamos ese tema y nos preguntamos por qué y cómo se fugan los dólares de este país. Con la conducción de Guadalupe Bravo y Lucía Ortega. Dólar / Banco Central",
+          "url": "https://www.laizquierdadiario.com/Economia-en-10-minutos-Adonde-van-los-dolares-en-la-Argentina-de-Milei",
+          "publicado": ""
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "titulo": "El Gobierno autorizó la participación de las Fuerzas Armadas en ejercicios combinados en Brasil",
+      "resumen": "A través de un decreto oficial, el Poder Ejecutivo autorizó el traslado y despliegue de efectivos de las Fuerzas Armadas en territorio brasileño. El contingente formará parte del ejercicio militar conjunto denominado Operación Dragón.",
+      "analisis_ia": "Tanto Perfil como Ámbito Financiero informaron la medida con un enfoque descriptivo y formal, haciendo hincapié en el instrumento normativo utilizado. La cobertura se concentró en la cooperación militar bilateral y las tareas programadas sin divergencias de encuadre.",
+      "categoria": "Política",
+      "total_fuentes": 2,
+      "distribucion": {
+        "izquierda": 50,
+        "centro": 50,
+        "derecha": 0
+      },
+      "blindspot": null,
+      "articulos": [
+        {
+          "medio_id": "perfil",
+          "medio_nombre": "Perfil",
+          "sesgo": "centro",
+          "sesgo_detalle": "Centro / Institucionalista",
+          "titulo": "El Gobierno autorizó que se despliegue personal de las Fuerzas Armadas en Brasil para participar de la \"Operación Dragón\"",
+          "bajada": "El operativo tendrá lugar en el área de Itaoca, Estado de Espíritu Santo. Leer más",
+          "url": "https://www.perfil.com/politica/el-gobierno-autorizo-que-se-despliegue-personal-de-las-fuerzas-armadas-en-brasil-para-participar-de-la-operacion-dragon-ajdAe1k6yTkC",
+          "publicado": "Mon, 30 Nov 2026 10:03:40 GMT"
+        },
+        {
+          "medio_id": "ambito",
+          "medio_nombre": "Ámbito Financiero",
+          "sesgo": "izquierda",
+          "sesgo_detalle": "Peronismo / Mercado",
+          "titulo": "Por DNU, el Gobierno autorizó a la Armada Argentina a participar de un ejercicio militar \"Operación Dragón\" en Brasil",
+          "bajada": "Hasta 35 efectivos viajarán a Itaoca, en Espírito Santo, para sumarse a la Operación Dragón entre el 2 y el 11 de diciembre. El costo previsto es de $90.408.220.",
+          "url": "https://www.ambito.com/politica/por-dnu-el-gobierno-autorizo-la-armada-argentina-participar-un-ejercicio-militar-operacion-dragon-brasil-n6350631",
+          "publicado": "Mon, 30 Nov 2026 07:51:00 -0300"
+        }
+      ]
+    }
+  ]
+}

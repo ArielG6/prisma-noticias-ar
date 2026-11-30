@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prisma AR — Monitor de Cobertura y Sesgos</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #181b24;
+      --surface-2: #222634;
+      --border: #2e3447;
+      --text: #eef1f8;
+      --muted: #9aa3b8;
+      --izq: #3b82f6;
+      --centro: #a855f7;
+      --der: #ef4444;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --warn-border: rgba(245, 158, 11, 0.45);
+      --warn-text: #fbbf24;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px 64px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1 { font-size: 1.5rem; letter-spacing: -0.02em; }
+    .meta { color: var(--muted); font-size: 0.875rem; }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+      align-items: center;
+    }
+
+    button {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    button:hover { background: var(--surface-2); }
+    button.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+      font-weight: 600;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .blindspot-badge {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+      font-weight: 600;
+    }
+
+    h2 { font-size: 1.15rem; margin-bottom: 8px; }
+    .resumen { color: #d5dce9; font-size: 0.95rem; margin-bottom: 12px; }
+
+    .analisis {
+      background: var(--surface-2);
+      border-left: 3px solid var(--centro);
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.88rem;
+      color: #cbd3e3;
+      margin-bottom: 14px;
+    }
+
+    .bar-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .bar {
+      display: flex;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-2);
+      margin-bottom: 16px;
+    }
+
+    .seg-izq { background: var(--izq); }
+    .seg-centro { background: var(--centro); }
+    .seg-der { background: var(--der); }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .tabs button { padding: 5px 10px; font-size: 0.8rem; }
+
+    .articles {
+      display: grid;
+      gap: 10px;
+    }
+
+    .article {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .article-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .article a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .article a:hover { text-decoration: underline; }
+    .bajada { color: var(--muted); font-size: 0.84rem; margin-top: 4px; }
+    .empty { text-align: center; color: var(--muted); padding: 40px 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Prisma AR</h1>
+      <div class="meta" id="meta-info">Cargando datos...</div>
+    </header>
+
+    <div class="controls" id="filters"></div>
+    <div id="feed"></div>
+  </div>
+
+  <script>
+    const DATA_URL = "../prisma-ar-backend/data/noticias.json";
+    let allEvents = [];
+    let activeCategory = "Todas";
+    let onlyBlindspots = false;
+
+    const escapeHtml = (str = "") =>
+      str.replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+
+    function renderFilters(events) {
+      const categories = ["Todas", ...new Set(events.map((e) => e.categoria).filter(Boolean))];
+      const container = document.getElementById("filters");
+      container.innerHTML = "";
+
+      categories.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.textContent = cat;
+        btn.className = !onlyBlindspots && activeCategory === cat ? "active" : "";
+        btn.onclick = () => {
+          onlyBlindspots = false;
+          activeCategory = cat;
+          renderFilters(events);
+          renderFeed();
+        };
+        container.appendChild(btn);
+      });
+
+      const bsBtn = document.createElement("button");
+      bsBtn.textContent = "Solo Blindspots";
+      bsBtn.className = onlyBlindspots ? "active" : "";
+      bsBtn.onclick = () => {
+        onlyBlindspots = !onlyBlindspots;
+        renderFilters(events);
+        renderFeed();
+      };
+      container.appendChild(bsBtn);
+    }
+
+    function renderArticles(articles, filterSesgo) {
+      const list = filterSesgo === "todos"
+        ? articles
+        : articles.filter((a) => a.sesgo === filterSesgo);
+
+      if (!list.length) {
+        return `<div class="bajada">No hay artículos en este segmento para este evento.</div>`;
+      }
+
+      return list.map((a) => `
+        <div class="article">
+          <div class="article-head">
+            <span><strong>${escapeHtml(a.medio_nombre)}</strong> · ${escapeHtml(a.sesgo_detalle || a.sesgo)}</span>
+            <span>${escapeHtml(a.publicado || "")}</span>
+          </div>
+          <a href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(a.titulo)}</a>
+          ${a.bajada ? `<div class="bajada">${escapeHtml(a.bajada)}</div>` : ""}
+        </div>
+      `).join("");
+    }
+
+    function renderFeed() {
+      const feed = document.getElementById("feed");
+      const filtered = allEvents.filter((ev) => {
+        if (onlyBlindspots && !ev.blindspot) return false;
+        if (!onlyBlindspots && activeCategory !== "Todas" && ev.categoria !== activeCategory) return false;
+        return true;
+      });
+
+      if (!filtered.length) {
+        feed.innerHTML = `<div class="empty">No hay eventos que coincidan con el filtro seleccionado.</div>`;
+        return;
+      }
+
+      feed.innerHTML = "";
+      filtered.forEach((ev) => {
+        const dist = ev.distribucion || { izquierda: 0, centro: 0, derecha: 0 };
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const ladoFaltante =
+            ev.blindspot === "derecha"
+                ? "izquierda"
+                : ev.blindspot === "izquierda"
+                ? "derecha"
+                : ev.blindspot;
+
+        const blindspotHtml = ev.blindspot
+            ? `<span class="badge blindspot-badge">Blindspot: sin cobertura de ${escapeHtml(ladoFaltante)}</span>`
+            : "";
+
+        card.innerHTML = `
+          <div class="card-top">
+            <span class="badge">${escapeHtml(ev.categoria || "General")}</span>
+            <span class="badge">${ev.total_fuentes || (ev.articulos || []).length} fuentes</span>
+            ${blindspotHtml}
+          </div>
+          <h2>${escapeHtml(ev.titulo)}</h2>
+          <p class="resumen">${escapeHtml(ev.resumen)}</p>
+          <div class="analisis"><strong>Lectura comparativa:</strong> ${escapeHtml(ev.analisis_ia)}</div>
+          <div class="bar-labels">
+            <span>Izquierda: ${dist.izquierda}%</span>
+            <span>Centro: ${dist.centro}%</span>
+            <span>Derecha: ${dist.derecha}%</span>
+          </div>
+          <div class="bar">
+            <div class="seg-izq" style="width:${dist.izquierda}%"></div>
+            <div class="seg-centro" style="width:${dist.centro}%"></div>
+            <div class="seg-der" style="width:${dist.derecha}%"></div>
+          </div>
+          <div class="tabs">
+            <button class="active" data-sesgo="todos">Todos (${(ev.articulos || []).length})</button>
+            <button data-sesgo="izquierda">Izquierda</button>
+            <button data-sesgo="centro">Centro</button>
+            <button data-sesgo="derecha">Derecha</button>
+          </div>
+          <div class="articles">${renderArticles(ev.articulos || [], "todos")}</div>
+        `;
+
+        const tabs = card.querySelectorAll(".tabs button");
+        const articlesBox = card.querySelector(".articles");
+        tabs.forEach((btn) => {
+          btn.onclick = () => {
+            tabs.forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            articlesBox.innerHTML = renderArticles(ev.articulos || [], btn.dataset.sesgo);
+          };
+        });
+
+        feed.appendChild(card);
+      });
+    }
+
+    async function init() {
+      try {
+        const res = await fetch(DATA_URL, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        allEvents = data.eventos || [];
+
+        const fecha = data.ultima_actualizacion
+          ? new Date(data.ultima_actualizacion).toLocaleString("es-AR")
+          : "Sin fecha";
+        document.getElementById("meta-info").textContent =
+          `${allEvents.length} temas · Actualizado: ${fecha}`;
+
+        renderFilters(allEvents);
+        renderFeed();
+      } catch (err) {
+        document.getElementById("meta-info").textContent = "Error al cargar datos";
+        document.getElementById("feed").innerHTML = `
+          <div class="empty">
+            No se pudo leer <code>${DATA_URL}</code> (${escapeHtml(err.message)}).<br/>
+            Asegurate de abrir esta página mediante un servidor local (<code>python -m http.server 8000</code>).
+          </div>
+        `;
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
