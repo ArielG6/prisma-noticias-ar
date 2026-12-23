@@ -5,3 +5,4 @@ scikit-learn==1.5.2
 numpy==1.26.4
 google-genai==0.3.0
 python-dotenv==1.0.1
+supabase>=2.0,<3.0
