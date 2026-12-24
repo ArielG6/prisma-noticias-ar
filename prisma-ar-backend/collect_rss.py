@@ -330,6 +330,10 @@ def process_feed(
 def main() -> None:
     parser = argparse.ArgumentParser(description="Recolecta feeds RSS activos de Prisma AR.")
     parser.add_argument("--limit", type=int, default=DEFAULT_LIMIT_PER_FEED)
+    parser.add_argument(
+        "--dry-run", action="store_true",
+        help="Descarga y cuenta entradas sin escribir nada en Supabase.",
+    )
     args = parser.parse_args()
     if args.limit < 1 or args.limit > 500:
         parser.error("--limit debe estar entre 1 y 500.")
@@ -346,6 +350,29 @@ def main() -> None:
     feeds = feeds_response.data or []
     if not feeds:
         print("No hay feeds activos y verificados. No se inició ninguna ejecución.")
+        return
+
+    if args.dry_run:
+        print("SIMULACIÓN: no se crearán ejecuciones ni se guardarán artículos.")
+        total_entries = 0
+        errors = 0
+        for index, feed in enumerate(feeds, start=1):
+            print(f"[{index}/{len(feeds)}] {feed['feed_name']}")
+            status, body, error = download_feed(feed["feed_url"])
+            if error:
+                errors += 1
+                print(f"  HTTP: {status} | Error: {error}")
+                continue
+            parsed = feedparser.parse(body)
+            if not parsed.version:
+                errors += 1
+                print("  Formato RSS/Atom no reconocido.")
+                continue
+            count = min(len(parsed.entries), args.limit)
+            total_entries += count
+            print(f"  HTTP: {status} | Formato: {parsed.version} | Entradas: {count}")
+        print(f"\\nTotal de entradas encontradas: {total_entries}")
+        print(f"Feeds con error: {errors}")
         return
 
     run_response = supabase.table("collection_runs").insert(
