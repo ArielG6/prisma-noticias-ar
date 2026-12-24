@@ -371,7 +371,7 @@ def main() -> None:
             count = min(len(parsed.entries), args.limit)
             total_entries += count
             print(f"  HTTP: {status} | Formato: {parsed.version} | Entradas: {count}")
-        print(f"\\nTotal de entradas encontradas: {total_entries}")
+        print(f"\nTotal de entradas encontradas: {total_entries}")
         print(f"Feeds con error: {errors}")
         return
 
