@@ -161,6 +161,8 @@ BEGIN
 END;
 $$;
 
+REVOKE ALL ON FUNCTION public.prisma_get_classification_backlog(integer) FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.prisma_save_article_classifications(jsonb) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.prisma_get_classification_backlog(integer) TO service_role;
 GRANT EXECUTE ON FUNCTION public.prisma_save_article_classifications(jsonb) TO service_role;
 
