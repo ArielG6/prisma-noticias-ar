@@ -202,6 +202,9 @@ BEGIN
     IF p_daily_limit IS NULL OR p_daily_limit < 1 OR p_daily_limit > 100 THEN
         RAISE EXCEPTION 'El límite diario debe estar entre 1 y 100';
     END IF;
+    IF p_requested > p_daily_limit THEN
+        RAISE EXCEPTION 'La reserva solicitada supera el límite diario configurado';
+    END IF;
 
     INSERT INTO public.classifier_daily_usage (usage_date, calls_reserved)
     VALUES (utc_day, p_requested)
