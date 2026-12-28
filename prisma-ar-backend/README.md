@@ -40,11 +40,12 @@ Se admiten noticias y análisis periodísticos vinculados a acontecimientos conc
 Ejecutar una vez, en este orden, desde Supabase SQL Editor:
 
 1. `sql/20261228_article_classifications.sql` (tabla e índices).
-2. `sql/20261228_classification_batch_functions.sql` (dos funciones RPC para lectura y escritura por lotes).
+2. `sql/20261228_classification_batch_functions.sql` (RPC de lectura, escritura por lotes y control diario de llamadas).
 
 La segunda migración crea:
 - `prisma_get_classification_backlog(limit)`: devuelve la última versión de artículos activos que no tiene clasificación vigente para esa versión, en una sola consulta.
 - `prisma_save_article_classifications(items)`: guarda un lote en una transacción y conserva las decisiones anteriores como historial.
+- `prisma_reserve_classification_calls(requested, daily_limit)`: reserva llamadas de forma atómica en un contador diario UTC para impedir que varias ejecuciones superen el tope configurado.
 
 La lectura no trae artículos ya clasificados para su versión actual. Si aparece una nueva versión, vuelve a quedar pendiente. Las migraciones no clasifican ni modifican los artículos existentes.
 
@@ -83,9 +84,10 @@ Parámetros:
 - `--limit`: máximo de artículos leídos del backlog (40 por defecto, máximo 500).
 - `--batch-size`: artículos por llamada al modelo (10 por defecto, máximo 25).
 - `--max-model-calls`: máximo de llamadas en una ejecución (2 por defecto, máximo 20).
+- `--daily-call-limit`: máximo acumulado de llamadas reservadas por día UTC (2 por defecto, máximo 100). El contador es persistente en Supabase y compartido entre ejecuciones.
 - `--preview-model`: exactamente un lote y cero escrituras.
 - `--apply`: clasifica y persiste cada lote mediante una RPC transaccional.
 
-La simulación no consume cuota de IA. El modo de vista previa consume una llamada, pero no guarda. Ante HTTP 429 el proceso se detiene sin reintentos automáticos. La confianza inferior a 0,70 pasa a `needs_review`; el modelo nunca determina orientación ideológica. No ejecutar dos clasificadores simultáneamente.
+La simulación no consume cuota de IA. El modo de vista previa consume una llamada y la reserva en el contador diario, pero no guarda clasificaciones. Las llamadas se reservan antes de invocar al proveedor; si una ejecución falla, la reserva no se libera y se mantiene el límite de forma conservadora. Ante HTTP 429 el proceso se detiene sin reintentos automáticos. La confianza inferior a 0,70 pasa a `needs_review`; el modelo nunca determina orientación ideológica. No ejecutar dos clasificadores simultáneamente.
 
 El clasificador utiliza HTTP directo y `requests`; no necesita el paquete `google-genai`.
