@@ -169,3 +169,58 @@ GRANT EXECUTE ON FUNCTION public.prisma_save_article_classifications(jsonb) TO s
 -- Verificación:
 -- SELECT * FROM public.prisma_get_classification_backlog(5);
 -- Debe devolver artículos pendientes sin modificar ninguna tabla.
+
+
+-- Registro persistente de llamadas reservadas por día UTC.
+-- Se reserva el total de llamadas de una ejecución antes de invocar al proveedor.
+CREATE TABLE IF NOT EXISTS public.classifier_daily_usage (
+    usage_date date PRIMARY KEY,
+    calls_reserved integer NOT NULL DEFAULT 0 CHECK (calls_reserved >= 0),
+    updated_at timestamptz NOT NULL DEFAULT now()
+);
+
+ALTER TABLE public.classifier_daily_usage ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON TABLE public.classifier_daily_usage FROM PUBLIC, anon, authenticated;
+GRANT SELECT, INSERT, UPDATE ON TABLE public.classifier_daily_usage TO service_role;
+
+CREATE OR REPLACE FUNCTION public.prisma_reserve_classification_calls(
+    p_requested integer,
+    p_daily_limit integer DEFAULT 2
+)
+RETURNS integer
+LANGUAGE plpgsql
+SECURITY INVOKER
+SET search_path = public
+AS $$
+DECLARE
+    reserved_total integer;
+    utc_day date := (now() AT TIME ZONE 'UTC')::date;
+BEGIN
+    IF p_requested IS NULL OR p_requested < 1 THEN
+        RAISE EXCEPTION 'La reserva debe ser de al menos una llamada';
+    END IF;
+    IF p_daily_limit IS NULL OR p_daily_limit < 1 OR p_daily_limit > 100 THEN
+        RAISE EXCEPTION 'El límite diario debe estar entre 1 y 100';
+    END IF;
+
+    INSERT INTO public.classifier_daily_usage (usage_date, calls_reserved)
+    VALUES (utc_day, p_requested)
+    ON CONFLICT (usage_date) DO UPDATE
+       SET calls_reserved = public.classifier_daily_usage.calls_reserved + EXCLUDED.calls_reserved,
+           updated_at = now()
+     WHERE public.classifier_daily_usage.calls_reserved + EXCLUDED.calls_reserved <= p_daily_limit
+    RETURNING calls_reserved INTO reserved_total;
+
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'Se alcanzó el límite diario de % llamadas. No se invocó al modelo.', p_daily_limit;
+    END IF;
+
+    RETURN reserved_total;
+END;
+$$;
+
+REVOKE ALL ON FUNCTION public.prisma_reserve_classification_calls(integer, integer) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.prisma_reserve_classification_calls(integer, integer) TO service_role;
+
+-- Verificación de cuota:
+-- SELECT * FROM public.classifier_daily_usage ORDER BY usage_date DESC LIMIT 7;
