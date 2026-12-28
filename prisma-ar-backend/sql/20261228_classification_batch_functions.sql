@@ -95,6 +95,8 @@ BEGIN
     END IF;
 
     -- Solo se acepta la versión más reciente y perteneciente al artículo.
+    -- Evita guardar una clasificación obsoleta si el RSS creó otra versión
+    -- mientras el lote estaba siendo procesado por el modelo.
     IF EXISTS (
         SELECT 1
         FROM jsonb_to_recordset(p_items) AS x(
@@ -105,8 +107,14 @@ BEGIN
           ON av.id = x.article_version_id
          AND av.article_id = x.article_id
         WHERE av.id IS NULL
+           OR EXISTS (
+               SELECT 1
+               FROM public.article_versions newer
+               WHERE newer.article_id = x.article_id
+                 AND (newer.version_no, newer.created_at) > (av.version_no, av.created_at)
+           )
     ) THEN
-        RAISE EXCEPTION 'Hay una versión que no pertenece al artículo indicado';
+        RAISE EXCEPTION 'Hay una versión inexistente, ajena o desactualizada';
     END IF;
 
     UPDATE public.article_classifications ac
