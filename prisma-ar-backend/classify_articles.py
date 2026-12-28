@@ -179,7 +179,7 @@ def main():
         return
 
     key, model = model_config()
-    max_calls = 1 if args.preview_model else args.max_model_calls
+    max_calls = min(1 if args.preview_model else args.max_model_calls, args.daily_call_limit)
     selected = pending[:min(len(pending), args.batch_size * max_calls)]
     required_calls = (len(selected) + args.batch_size - 1) // args.batch_size
     reservation = db.rpc("prisma_reserve_classification_calls", {
