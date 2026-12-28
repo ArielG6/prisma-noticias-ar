@@ -55,3 +55,43 @@ se agrega una nueva versión.
 
 Ejecutar una sola recolección a la vez. La automatización programada y la
 agrupación temática se incorporarán en etapas posteriores.
+
+
+## Clasificación editorial de artículos
+
+La clasificación se realiza antes de agrupar artículos en acontecimientos. El
+alcance editorial de Prisma AR se limita a Política, Economía y Sociedad de
+Argentina. Los acontecimientos internacionales solo se incluyen cuando tienen
+una conexión o consecuencia concreta para el país.
+
+El clasificador debe separar tres decisiones:
+
+1. Relevancia para Argentina: `relevant`, `not_relevant` o `needs_review`.
+2. Tipo de contenido: `news`, `analysis`, `opinion_only`, `service`,
+   `entertainment`, `sports`, `culture` u `other`.
+3. Categoría principal, únicamente para artículos relevantes:
+   Política, Economía o Sociedad.
+
+Se admiten noticias y análisis periodísticos vinculados a acontecimientos
+concretos. Se excluyen los artículos exclusivamente de opinión, editoriales,
+entretenimiento, cultura y deportes como contenidos independientes. Una noticia
+que incluya declaraciones u opiniones de sus protagonistas no se excluye por
+ese solo hecho.
+
+Los casos dudosos deben quedar en `needs_review`; no se debe forzar una
+categoría. Los artículos originales permanecen en `articles` y
+`article_versions`, incluso cuando se clasifican como no relevantes.
+
+### Crear la tabla de clasificaciones
+
+Ejecutar una sola vez desde Supabase SQL Editor:
+
+```text
+sql/20261228_article_classifications.sql
+```
+
+La tabla `article_classifications` conserva el historial de decisiones y
+mantiene una única clasificación vigente por artículo. Esta migración no
+clasifica ni modifica los 395 artículos ya recolectados. La clasificación
+automática y su prueba controlada se implementarán después de verificar la
+estructura en Supabase y definir el proveedor/modelo de clasificación.
