@@ -4,94 +4,88 @@
 
 El validador consulta las fuentes registradas en `public.source_feeds`.
 
-Desde esta carpeta, con el entorno virtual activado o usando su ejecutable:
+Desde esta carpeta:
 
 ```powershell
 .\.venv\Scripts\python.exe validate_feeds.py
 ```
 
-La ejecución predeterminada es una simulación: descarga y analiza los feeds, pero no modifica Supabase.
-
-Para guardar los resultados y activar únicamente los feeds que respondan con HTTP 200, tengan formato RSS/Atom reconocible y contengan al menos una entrada:
+La ejecución predeterminada es una simulación. Para guardar resultados y activar únicamente los feeds válidos:
 
 ```powershell
 .\.venv\Scripts\python.exe validate_feeds.py --apply
 ```
 
-Antes de usar `--apply`, ejecutar una vez el SQL de permisos ubicado en
-`sql/20261224_feed_validation_permissions.sql` desde Supabase SQL Editor.
-
-Los feeds sin entradas quedan en estado `pending` y desactivados. Los bloqueos HTTP 403/429 quedan como `blocked`. Los feeds que no se puedan descargar o interpretar quedan como `failed`.
-
-El proceso tiene timeout de 20 segundos y límite de respuesta de 5 MB por feed.
+Antes de usar `--apply`, ejecutar `sql/20261224_feed_validation_permissions.sql` desde Supabase SQL Editor.
 
 ## Recolección RSS
 
-El recolector trabaja únicamente con feeds `is_active=true` y
-`verification_status=verified`. No descarga el cuerpo completo de las notas ni
-utiliza IA.
-
-Primero ejecutar una simulación que descarga y cuenta entradas, sin escribir
-ningún dato en Supabase:
+El recolector trabaja con feeds activos y verificados. No descarga el cuerpo completo de las notas ni utiliza IA.
 
 ```powershell
-.\\.venv\\Scripts\\python.exe collect_rss.py --dry-run
+.\.venv\Scripts\python.exe collect_rss.py --dry-run
+.\.venv\Scripts\python.exe collect_rss.py
 ```
 
-Si la simulación es correcta, ejecutar la recolección real:
+Por defecto procesa hasta 100 entradas por feed (máximo 500). La ejecución real registra `collection_runs` y `source_fetches`, guarda artículos, versiones y URLs. Ejecutar una sola recolección a la vez.
+
+## Clasificación editorial
+
+La clasificación ocurre antes de agrupar artículos en acontecimientos. Prisma cubre Política, Economía y Sociedad de Argentina; los hechos internacionales solo entran si tienen conexión o consecuencias concretas para el país.
+
+Se admiten noticias y análisis periodísticos vinculados a acontecimientos concretos. Se excluyen los artículos exclusivamente de opinión, editoriales, columnas de opinión y contenidos independientes de entretenimiento, cultura y deportes. Una noticia no se excluye por incluir declaraciones, críticas o interpretaciones. Los casos dudosos quedan en `needs_review`.
+
+### Preparación de Supabase
+
+Ejecutar una vez, en este orden, desde Supabase SQL Editor:
+
+1. `sql/20261228_article_classifications.sql` (tabla e índices).
+2. `sql/20261228_classification_batch_functions.sql` (dos funciones RPC para lectura y escritura por lotes).
+
+La segunda migración crea:
+- `prisma_get_classification_backlog(limit)`: devuelve la última versión de artículos activos que no tiene clasificación vigente para esa versión, en una sola consulta.
+- `prisma_save_article_classifications(items)`: guarda un lote en una transacción y conserva las decisiones anteriores como historial.
+
+La lectura no trae artículos ya clasificados para su versión actual. Si aparece una nueva versión, vuelve a quedar pendiente. Las migraciones no clasifican ni modifican los artículos existentes.
+
+### Configuración del proveedor
+
+En `prisma-ar-backend/.env`, completar localmente:
+
+- `GEMINI_API_KEY`: clave de Google AI Studio.
+- `GEMINI_MODEL`: identificador exacto de un modelo que figure habilitado para tu proyecto.
+
+No se fija una cuota gratuita en el código: los límites efectivos dependen del proyecto y modelo, y deben consultarse en AI Studio. La clave nunca debe subirse a GitHub.
+
+### Ejecución segura y límites
+
+Primero sincronizar la rama y ejecutar:
 
 ```powershell
-.\\.venv\\Scripts\\python.exe collect_rss.py
+.\.venv\Scripts\python.exe classify_articles.py --dry-run
 ```
 
-Por defecto procesa hasta 100 entradas por feed. Se puede cambiar el límite
-con `--limit 50`, por ejemplo (máximo 500).
+Este modo hace una única lectura RPC del backlog y muestra una muestra. No llama al modelo ni escribe en Supabase.
 
-La ejecución real registra `collection_runs` y `source_fetches`, guarda
-artículos en `articles`, sus versiones en `article_versions` y sus URLs
-en `article_sources`. Repetir una ejecución no vuelve a crear un artículo
-cuando coincide el medio y la URL canónica. Si cambian título, resumen o autor,
-se agrega una nueva versión.
+Para probar una única llamada de IA sin guardar resultados:
 
-Ejecutar una sola recolección a la vez. La automatización programada y la
-agrupación temática se incorporarán en etapas posteriores.
-
-
-## Clasificación editorial de artículos
-
-La clasificación se realiza antes de agrupar artículos en acontecimientos. El
-alcance editorial de Prisma AR se limita a Política, Economía y Sociedad de
-Argentina. Los acontecimientos internacionales solo se incluyen cuando tienen
-una conexión o consecuencia concreta para el país.
-
-El clasificador debe separar tres decisiones:
-
-1. Relevancia para Argentina: `relevant`, `not_relevant` o `needs_review`.
-2. Tipo de contenido: `news`, `analysis`, `opinion_only`, `service`,
-   `entertainment`, `sports`, `culture` u `other`.
-3. Categoría principal, únicamente para artículos relevantes:
-   Política, Economía o Sociedad.
-
-Se admiten noticias y análisis periodísticos vinculados a acontecimientos
-concretos. Se excluyen los artículos exclusivamente de opinión, editoriales,
-entretenimiento, cultura y deportes como contenidos independientes. Una noticia
-que incluya declaraciones u opiniones de sus protagonistas no se excluye por
-ese solo hecho.
-
-Los casos dudosos deben quedar en `needs_review`; no se debe forzar una
-categoría. Los artículos originales permanecen en `articles` y
-`article_versions`, incluso cuando se clasifican como no relevantes.
-
-### Crear la tabla de clasificaciones
-
-Ejecutar una sola vez desde Supabase SQL Editor:
-
-```text
-sql/20261228_article_classifications.sql
+```powershell
+.\.venv\Scripts\python.exe classify_articles.py --preview-model
 ```
 
-La tabla `article_classifications` conserva el historial de decisiones y
-mantiene una única clasificación vigente por artículo. Esta migración no
-clasifica ni modifica los 395 artículos ya recolectados. La clasificación
-automática y su prueba controlada se implementarán después de verificar la
-estructura en Supabase y definir el proveedor/modelo de clasificación.
+Solo después de revisar esa salida, ejecutar una aplicación controlada:
+
+```powershell
+.\.venv\Scripts\python.exe classify_articles.py --apply --limit 20 --batch-size 10 --max-model-calls 2
+```
+
+Parámetros:
+- `--limit`: máximo de artículos leídos del backlog (40 por defecto, máximo 500).
+- `--batch-size`: artículos por llamada al modelo (10 por defecto, máximo 25).
+- `--max-model-calls`: máximo de llamadas en una ejecución (2 por defecto, máximo 20).
+- `--preview-model`: exactamente un lote y cero escrituras.
+- `--apply`: clasifica y persiste cada lote mediante una RPC transaccional.
+
+La simulación no consume cuota de IA. El modo de vista previa consume una llamada, pero no guarda. Ante HTTP 429 el proceso se detiene sin reintentos automáticos. La confianza inferior a 0,70 pasa a `needs_review`; el modelo nunca determina orientación ideológica. No ejecutar dos clasificadores simultáneamente.
+
+El clasificador utiliza HTTP directo y `requests`; no necesita el paquete `google-genai`.
