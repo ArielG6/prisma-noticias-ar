@@ -152,6 +152,7 @@ def main():
     parser.add_argument("--limit", type=int, default=40)
     parser.add_argument("--batch-size", type=int, default=10)
     parser.add_argument("--max-model-calls", type=int, default=2)
+    parser.add_argument("--daily-call-limit", type=int, default=2)
     args = parser.parse_args()
     if not 1 <= args.limit <= 500:
         parser.error("--limit debe estar entre 1 y 500.")
@@ -159,6 +160,8 @@ def main():
         parser.error("--batch-size debe estar entre 1 y 25.")
     if not 1 <= args.max_model_calls <= 20:
         parser.error("--max-model-calls debe estar entre 1 y 20.")
+    if not 1 <= args.daily_call_limit <= 100:
+        parser.error("--daily-call-limit debe estar entre 1 y 100.")
 
     db = obtener_cliente_supabase()
     pending = get_backlog(db, args.limit)
@@ -178,7 +181,12 @@ def main():
     key, model = model_config()
     max_calls = 1 if args.preview_model else args.max_model_calls
     selected = pending[:min(len(pending), args.batch_size * max_calls)]
-    print("Modelo:", model, "| artículos:", len(selected), "| llamadas máximas:", max_calls)
+    required_calls = (len(selected) + args.batch_size - 1) // args.batch_size
+    reservation = db.rpc("prisma_reserve_classification_calls", {
+        "p_requested": required_calls, "p_daily_limit": args.daily_call_limit
+    }).execute()
+    print("Modelo:", model, "| artículos:", len(selected), "| llamadas reservadas:", required_calls)
+    print("Llamadas reservadas hoy (UTC):", reservation.data)
     all_rows, totals = [], {"input": 0, "output": 0, "total": 0}
     for offset in range(0, len(selected), args.batch_size):
         batch = selected[offset:offset + args.batch_size]
