@@ -225,7 +225,12 @@ def main():
         show_counts(rows)
         if args.apply:
             saved = db.rpc("prisma_save_article_classifications", {"p_items": rows}).execute()
-            print("  Clasificaciones guardadas:", saved.data)
+            saved_count = int(saved.data or 0)
+            print("  Clasificaciones guardadas:", saved_count)
+            if saved_count != len(rows):
+                raise RuntimeError(
+                    f"Guardado incompleto: se esperaban {len(rows)} clasificaciones y Supabase confirmó {saved_count}."
+                )
 
     print("\nResumen del proceso")
     show_counts(all_rows)
