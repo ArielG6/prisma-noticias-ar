@@ -170,6 +170,22 @@ def show_counts(rows):
           "| Revisión:", counts["needs_review"])
     print("  Categorías:", cats)
 
+def show_preview(rows, articles):
+    """Print each model decision so the operator can review it before saving."""
+    by_id = {x["article_id"]: x for x in articles}
+    category_names = {1: "Política", 2: "Economía", 3: "Sociedad"}
+    print("\nDetalle de clasificaciones (vista previa; no guardadas)")
+    for index, row in enumerate(rows, 1):
+        article = by_id.get(row["article_id"], {})
+        title = (article.get("title") or "(sin título)").strip()
+        category = category_names.get(row["category_id"], "—")
+        print(f"\n[{index}] {title[:180]}")
+        print("  Resultado:", row["relevance_status"], "| Tipo:", row["content_type"],
+              "| Categoría:", category, "| Confianza:", f'{row["confidence"]:.3f}')
+        print("  Justificación:", row["rationale"] or "—")
+        if row.get("review_note"):
+            print("  Nota de revisión:", row["review_note"])
+
 def main():
     parser = argparse.ArgumentParser(description="Clasificador editorial incremental Prisma AR.")
     modes = parser.add_mutually_exclusive_group()
@@ -223,6 +239,8 @@ def main():
         for k in totals:
             totals[k] += tokens[k]
         show_counts(rows)
+        if args.preview_model:
+            show_preview(rows, batch)
         if args.apply:
             saved = db.rpc("prisma_save_article_classifications", {"p_items": rows}).execute()
             saved_count = int(saved.data or 0)
